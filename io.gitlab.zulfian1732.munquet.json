@@ -1,7 +1,7 @@
 {
     "app-id": "io.gitlab.zulfian1732.munquet",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "49",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "command": "munquet",
     "finish-args": [
@@ -94,8 +94,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://downloads.apache.org/thrift/0.22.0/thrift-0.22.0.tar.gz",
-                    "sha256": "794a0e455787960d9f27ab92c38e34da27e8deeda7a5db0e59dc64a00df8a1e5"
+                    "url": "https://downloads.apache.org/thrift/0.25.0/thrift-0.25.0.tar.gz",
+                    "sha256": "66da4707214c54c94bac082103dc67adaf9e08925662700f269170a7b534b214"
                 }
             ],
             "cleanup": [
@@ -159,7 +159,7 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://downloads.apache.org/arrow/arrow-23.0.1/apache-arrow-23.0.1.tar.gz",
+                    "url": "https://archive.apache.org/dist/arrow/arrow-23.0.1/apache-arrow-23.0.1.tar.gz",
                     "sha256": "bd09adb4feac11fe49d1604f296618866702be610c86e2d513b561d877de6b18"
                 }
             ]
@@ -199,16 +199,41 @@
             ]
         },
         {
+            "name": "python3-setuptools-scm",
+            "buildsystem": "simple",
+            "cleanup": ["*"],
+            "build-commands": [
+                "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"setuptools-scm\" --no-build-isolation"
+            ],
+            "sources": [
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/da/f5/54538a1f17ea753c42b0928dc2e62986d463f8c393340b9a1e602f2d4dd9/setuptools_scm-10.3.4-py3-none-any.whl",
+                    "sha256": "82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/73/1d/ad4064bf12f4503bf61e65d74c93c523672776d25ee0a06aaf42ae09ef3f/vcs_versioning-2.6.0-py3-none-any.whl",
+                    "sha256": "f8bebd1302ebc12e67ceb30fc7dd698ec969414b6fa43b30c3f14ac9b1e72c41"
+                }
+            ]
+        },
+        {
             "name": "python3-pyarrow",
             "buildsystem": "simple",
             "subdir": "python",
+            "build-options": {
+                "env": {
+                    "SETUPTOOLS_SCM_PRETEND_VERSION": "23.0.1"
+                }
+            },
             "build-commands": [
                 "pip3 install . --prefix=${FLATPAK_DEST} --no-deps --no-build-isolation"
             ],
             "sources": [
                 {
                   "type": "archive",
-                  "url": "https://downloads.apache.org/arrow/arrow-23.0.1/apache-arrow-23.0.1.tar.gz",
+                  "url": "https://archive.apache.org/dist/arrow/arrow-23.0.1/apache-arrow-23.0.1.tar.gz",
                   "sha256": "bd09adb4feac11fe49d1604f296618866702be610c86e2d513b561d877de6b18"
                 }
             ]
@@ -223,8 +248,8 @@
                 {
                     "type": "git",
                     "url": "https://gitlab.com/zulfian1732/munquet",
-                    "tag": "v0.2.3",
-                    "commit": "4aec2f9ece35ec3d4b84cf0e30b6a437a9c65020"
+                    "tag": "v0.2.4",
+                    "commit": "21ffed0c3789c95eb086299f354be452bbc05f60"
                 }
             ]
         }
