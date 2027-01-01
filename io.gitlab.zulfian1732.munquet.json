@@ -248,8 +248,7 @@
                 {
                     "type": "git",
                     "url": "https://gitlab.com/zulfian1732/munquet",
-                    "tag": "v0.2.4",
-                    "commit": "21ffed0c3789c95eb086299f354be452bbc05f60"
+                    "commit": "26576ec261d77a6c03ea87ed930d10a4885a293d"
                 }
             ]
         }
